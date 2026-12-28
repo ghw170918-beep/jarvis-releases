@@ -5,7 +5,13 @@ JARVIS Android APK 공개 배포 전용 저장소입니다 (binary releases only
 `Releases` 탭의 APK 를 내려받아 설치하면 됩니다.
 앱의 `새 버전 확인` 기능도 이 저장소의 최신 Release 를 읽기 전용으로 조회합니다.
 
-## 최신 정식 버전 — v1.0.3 (`jarvis-release-v1.0.3.apk`)
+## 최신 정식 버전 — v1.0.4 (`jarvis-release-v1.0.4.apk`)
+
+- **`v1.0.4`(versionCode 57) — 영화 자비스 폴리시 + 커서AI 안정화**: `"자비스"` 호출어 감지 즉시 세션 전 **`"Yes, sir."`** 응답(최대 900ms 완료 대기 · 초과 시 stop · **150ms 에코 버퍼** · 실패 시 `"네, sir."` 폴백 · 설정 `호출 응답음` 기본 ON) + 라이브 `- 도구:` 보강(**`'틀어/재생해/눌러'=controlScreen(goal)`** · `유튜브=openYoutubeSearch(검색만)` · setup UTF-8 최악 3,892B ≤ 3,900B) + **한국어 남성 TTS 보이스 우선 선택**(`TtsVoiceSelector` — 여성 힌트 먼저 배제, `male/man/m0/krm/kob/koc/kod/koda/kor-man/남성` 패턴, 남성 보이스 있으면 `pitch=0.95`, 없으면 기존 기본 + `pitch 0.88`) + **`standDown` 정상 대기 전환**(`"알겠습니다, sir. 대기하겠습니다."` · 거절 로그 제거) + **standDown 직후 3초 자동 재호출 방지 쿨다운**(수동 `지금 부르기` 우회) + **커서AI**: 상단 상태 캡슐(`■ 정지`) 오클릭 `GUARD_BLOCK` **1회 안전 복구**(캡슐 영역 계획 제외 + 힌트 재계획 · 차단은 유지) · 사용자 표시 완료 요약에서 경계 문구·`<<<UNTRUSTED_SCREEN_DATA>>>` 마커 제거(`formatDoneForUser`, AI 내부 경계는 유지). **`v1.0.3` 위에 그대로 덮어쓰기(인앱 자동업데이트)** — 같은 정식 Release 서명키(`f8675ed6…01b4c`).
+- APK: `jarvis-release-v1.0.4.apk` · 49,379,695 bytes · SHA-256 `8c70484463a42e7aa1689dd48421168c8d92b52cf5c9aa26defb70b369ea8c7a`
+- 릴리즈: https://github.com/ghw170918-beep/jarvis-releases/releases/tag/v1.0.4
+
+## 이전 정식 버전 — v1.0.3 (`jarvis-release-v1.0.3.apk`)
 
 - **`v1.0.3`(versionCode 56) — Gemini Live 먹통 시 Groq 음성 이어받기**: 구글 `gemini-live-1` 이 `END_SETUP_FAILED`(`setupComplete` 미수신 + 자동 재연결 1/1 실패)일 때 하원님 요청 `"groq 가 이어받게 안돼?"` 로 자동 전환 — `whisper-large-v3-turbo` STT(16 kHz WAV · 10초 타임아웃 · `MBC`·`자막`·`시청해주셔서` 환각 필터) → 기존 `ChatEngine`(도구 15개 · 기억 · 화면 제어) → 저음 자비스 TTS(pitch 0.88) · **최대 3턴** 자동 재듣기 · `"대기해"`/`"꺼져"`/`"그만"` 즉시 대기 복귀 · 성문 게이트(조건부) · Groq 키·전사 원문 비노출. `"구글 음성이 지연돼 Groq로 이어받습니다, sir."` 1회 안내 후 바로 듣기, Groq 키가 없거나 Groq STT 실패(429/네트워크) 시에만 기존 오프라인 모드 최종 폴백. **`v1.0.2` 위에 그대로 덮어쓰기(인앱 자동업데이트)** — 같은 정식 Release 서명키(`f8675ed6…01b4c`).
 - APK: `jarvis-release-v1.0.3.apk` · 49,363,311 bytes · SHA-256 `e087fc9ed9b164214b2be54ceeb7718a5713d5b30eff055ebcfc7bd78ac945a4`
