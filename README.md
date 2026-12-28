@@ -5,7 +5,13 @@ JARVIS Android APK 공개 배포 전용 저장소입니다 (binary releases only
 `Releases` 탭의 APK 를 내려받아 설치하면 됩니다.
 앱의 `새 버전 확인` 기능도 이 저장소의 최신 Release 를 읽기 전용으로 조회합니다.
 
-## 최신 정식 버전 — v1.0.2 (`jarvis-release-v1.0.2.apk`)
+## 최신 정식 버전 — v1.0.3 (`jarvis-release-v1.0.3.apk`)
+
+- **`v1.0.3`(versionCode 56) — Gemini Live 먹통 시 Groq 음성 이어받기**: 구글 `gemini-live-1` 이 `END_SETUP_FAILED`(`setupComplete` 미수신 + 자동 재연결 1/1 실패)일 때 하원님 요청 `"groq 가 이어받게 안돼?"` 로 자동 전환 — `whisper-large-v3-turbo` STT(16 kHz WAV · 10초 타임아웃 · `MBC`·`자막`·`시청해주셔서` 환각 필터) → 기존 `ChatEngine`(도구 15개 · 기억 · 화면 제어) → 저음 자비스 TTS(pitch 0.88) · **최대 3턴** 자동 재듣기 · `"대기해"`/`"꺼져"`/`"그만"` 즉시 대기 복귀 · 성문 게이트(조건부) · Groq 키·전사 원문 비노출. `"구글 음성이 지연돼 Groq로 이어받습니다, sir."` 1회 안내 후 바로 듣기, Groq 키가 없거나 Groq STT 실패(429/네트워크) 시에만 기존 오프라인 모드 최종 폴백. **`v1.0.2` 위에 그대로 덮어쓰기(인앱 자동업데이트)** — 같은 정식 Release 서명키(`f8675ed6…01b4c`).
+- APK: `jarvis-release-v1.0.3.apk` · 49,363,311 bytes · SHA-256 `e087fc9ed9b164214b2be54ceeb7718a5713d5b30eff055ebcfc7bd78ac945a4`
+- 릴리즈: https://github.com/ghw170918-beep/jarvis-releases/releases/tag/v1.0.3
+
+## 이전 정식 버전 — v1.0.2 (`jarvis-release-v1.0.2.apk`)
 
 - **`v1.0.2`(versionCode 55) — Gemini Live `setup` 패킷 다이어트 + 자동 재연결**: `setup` JSON `6,248B → ≤ 3,850B`(실측 3,849B · `⚠ 4096B 초과` 경고 0건 · 도구 15개·파라미터 이름/타입/required 유지) + `setupComplete` 미수신 시 죽은 소켓 폐기 후 **자동 재연결 1회**(보류 오디오 유지 → 재연결 `setupComplete` 즉시 flush → 1/1 실패 시 `"구글 음성 서버 응답이 없습니다, sir. 다시 불러 주세요."` 안내 후 종료). **`v1.0.1` 위에 그대로 덮어쓰기(인앱 자동업데이트)** — 같은 정식 Release 서명키(`f8675ed6…01b4c`).
 - APK: `jarvis-release-v1.0.2.apk` · 49,346,931 bytes · SHA-256 `4484c8a4164685887b626852b32c73f8a9fa8075c2e0333bc6cf5f07267e91d4`
