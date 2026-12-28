@@ -5,7 +5,13 @@ JARVIS Android APK 공개 배포 전용 저장소입니다 (binary releases only
 `Releases` 탭의 APK 를 내려받아 설치하면 됩니다.
 앱의 `새 버전 확인` 기능도 이 저장소의 최신 Release 를 읽기 전용으로 조회합니다.
 
-## 최신 정식 버전 — v1.0.4 (`jarvis-release-v1.0.4.apk`)
+## 최신 정식 버전 — v1.1.0 (`jarvis-release-v1.1.0.apk`)
+
+- **`v1.1.0`(versionCode 58) — 🎙️ 온디바이스 통합 남성 음성 Supertonic 3 + 하원님 커스텀 보이스 `my-voice_3000` 기본 탑재 + 3개 음성 경로 통합**: `sherpa-onnx` 기반 **Supertonic 3(INT8 · 24 kHz)** 온디바이스 음성을 앱에 통합하고, 하원님의 커스텀 보이스 **`my-voice_3000`**(검증된 `assets/tts/custom_voice.bin` · **51,760 B** · 헤더 `(1,50,256,1,8,16)` int64 LE · ttl→dp float32 LE · NaN/Inf 0건 · SHA-256 `4c83fd02…37f7`)을 **기본 목소리 `⭐ 내 목소리 (기본)`**(sid 0 고정)로 탑재했습니다. `관리` 탭 `🎙️ 통합 남성 음성 (Supertonic 3)` 카드에서 `⭐ 내 목소리 (기본)` ↔ 기존 **M1~M5 (sid 5~9)** 프리셋을 고를 수 있고, 속도 0.85~1.15(기본 0.94) · 미리 듣기 · 통합 음성 토글(기본 ON). 모델이 준비되면 실시간 Gemini Live·OpenAI Realtime 은 **`responseModalities=["TEXT"]`**로 응답받아 이 음성으로 문장 단위 재생하고 Groq 이어받기·오프라인도 같은 음성을 씁니다(실패 시 기존 Android TTS 폴백). 호출어 응답 `"Yes, sir."` 캐시 키 `v=1;custom=1;sid=0;speed=0.94` — 커스텀 ↔ M1~M5 전환 시 자동 재생성. **최초 1회 모델 다운로드 필요**(공식 아카이브 `sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2` **128,774,318 B ≈ 122.8 MiB** · SHA-256 검증 · 해제 후 145,295,768 B · Wi-Fi 권장 · 앱 내부 `filesDir/tts/supertonic-3/`에만 저장 · 삭제 버튼으로 언제든 삭제). 비-R8 빠른 배포 승인(`isMinifyEnabled=false` · `debuggable=false`) · 네이티브 라이브러리 압축 패키징(`useLegacyPackaging=true` · `extractNativeLibs=true`) · **새 권한 0건(19줄 동일)** · 같은 정식 Release 서명키(`f8675ed6…01b4c` · v2 true) · **`v1.0.4` 위에 그대로 덮어쓰기(인앱 자동업데이트)**. JVM 단위 테스트 **946/946 통과(92개 스위트)**.
+- APK: `jarvis-release-v1.1.0.apk` · 40,381,303 bytes · SHA-256 `8b42bede95921555b164a7a5ab7e64012dcf76776c66a78f6fabefce588c2442`
+- 릴리즈: https://github.com/ghw170918-beep/jarvis-releases/releases/tag/v1.1.0
+
+## 이전 정식 버전 — v1.0.4 (`jarvis-release-v1.0.4.apk`)
 
 - **`v1.0.4`(versionCode 57) — 영화 자비스 폴리시 + 커서AI 안정화**: `"자비스"` 호출어 감지 즉시 세션 전 **`"Yes, sir."`** 응답(최대 900ms 완료 대기 · 초과 시 stop · **150ms 에코 버퍼** · 실패 시 `"네, sir."` 폴백 · 설정 `호출 응답음` 기본 ON) + 라이브 `- 도구:` 보강(**`'틀어/재생해/눌러'=controlScreen(goal)`** · `유튜브=openYoutubeSearch(검색만)` · setup UTF-8 최악 3,892B ≤ 3,900B) + **한국어 남성 TTS 보이스 우선 선택**(`TtsVoiceSelector` — 여성 힌트 먼저 배제, `male/man/m0/krm/kob/koc/kod/koda/kor-man/남성` 패턴, 남성 보이스 있으면 `pitch=0.95`, 없으면 기존 기본 + `pitch 0.88`) + **`standDown` 정상 대기 전환**(`"알겠습니다, sir. 대기하겠습니다."` · 거절 로그 제거) + **standDown 직후 3초 자동 재호출 방지 쿨다운**(수동 `지금 부르기` 우회) + **커서AI**: 상단 상태 캡슐(`■ 정지`) 오클릭 `GUARD_BLOCK` **1회 안전 복구**(캡슐 영역 계획 제외 + 힌트 재계획 · 차단은 유지) · 사용자 표시 완료 요약에서 경계 문구·`<<<UNTRUSTED_SCREEN_DATA>>>` 마커 제거(`formatDoneForUser`, AI 내부 경계는 유지). **`v1.0.3` 위에 그대로 덮어쓰기(인앱 자동업데이트)** — 같은 정식 Release 서명키(`f8675ed6…01b4c`).
 - APK: `jarvis-release-v1.0.4.apk` · 49,379,695 bytes · SHA-256 `8c70484463a42e7aa1689dd48421168c8d92b52cf5c9aa26defb70b369ea8c7a`
