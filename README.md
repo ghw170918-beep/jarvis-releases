@@ -1,11 +1,19 @@
-# JARVIS Android — Release Binaries
+# ULTRON Android (구 JARVIS Android) — Release Binaries
 
 JARVIS Android APK 공개 배포 전용 저장소입니다 (binary releases only — `.apk`).
 소스 코드는 비공개 저장소에 있으며 이 저장소에는 포함되지 않습니다 (source code is private and not published here).
 `Releases` 탭의 APK 를 내려받아 설치하면 됩니다.
 앱의 `새 버전 확인` 기능도 이 저장소의 최신 Release 를 읽기 전용으로 조회합니다.
 
-## 최신 정식 버전 — v1.3.0 (`jarvis-release-v1.3.0.apk`)
+## 최신 정식 버전 — v1.3.1 (`jarvis-release-v1.3.1.apk`)
+
+- **`v1.3.1`(versionCode 71) — 🎙️ "울트론" 호출어 교체(`ultron_ko_v0.1.onnx`) · 🔥 3D 음성 연동 파티클 오브(540 피보나치 구면점 · 크림슨→앰버 · 순수 Compose Canvas) · 한 줄 캡션 필(`대기 중 · "울트론" 호출 또는 오브 탭`) · 3D 플라즈마 글래스 아이콘 · 울트론/ULTRON 문구 통일**: ① 호출어 `ultron_ko_v0.1.onnx`(295,924B · SHA-256 `826b867b…32b7` · 규격 10/10 일치 · 기본 임계값 0.58 · 기존 3중 방어 유지 · `일어나 울트론` 엄격 매칭) ② 순수 Compose Canvas 파티클 오브(오브 안 글자·링 제거 · Supertonic/VoiceSession/Groq/OfflineStt 실시간 음성 레벨 연결 · 어택 45ms/릴리스 180ms · 10상태 모션) ③ 대기 카드를 12sp 한 줄 캡션 필로 축소(실제 응답만 3단 자막) ④ 3D 플라즈마 글래스 아이콘 전 해상도 + 적응형 bg `#050102`·전경 안전영역 ⑤ 앱 이름 `울트론 (ULTRON)`·HUD `U.L.T.R.O.N.`·배지 `sir · 울트론`·페르소나/알림/로그 통일(패키지 `com.hawon.jarvis`·prefs 키·서명키 불변, 새 권한 0건) ⑥ JVM 1145/1145 통과 · 150문항 125/150(83.3%) v1.3.0과 완전 동일(회귀 0건)
+- APK: `jarvis-release-v1.3.1.apk` · 40,850,584 bytes · SHA-256 `84e36686440c64e8a6b0a7a167ea6d52da05e05145cd160f3f668a2b35efa12a`
+- 릴리즈: https://github.com/ghw170918-beep/jarvis-releases/releases/tag/v1.3.1
+- 서명: 정식 Release 키 `f8675ed6…01b4c` · v2 true · `debuggable=false` · release id `502140969` · asset id `964083806`
+
+
+## 이전 정식 버전 — v1.3.0 (`jarvis-release-v1.3.0.apk`)
 
 - **`v1.3.0`(versionCode 70) — 🎨 울트론 크림슨 다크 HUD · 10상태 오브 · 3단 큰 자막 · 오버레이 보안 · 텍스트 에코 2차 방어 · 문장-완성 조기 종료**: ① **울트론 크림슨 다크 HUD (`ui/theme/UltronPalette.kt` 신규 + 기존 테마 연결)** — 바탕 `#050102` · 서피스 `#070203` · 카드 `#120607` · 테두리 `#2E1113` · 텍스트 `#FFE8E4`/`#B88B86` · 액센트 크림슨 **`#FF2A1F`**(호버 `#FF453A` · 글로우 15~30% alpha) · success `#22C55E` · warn `#F59E0B` · error `#FF2A1F` · 유리 독 **라운드 34dp(32~36dp)** + 반투명 다크 배경 + 얇은 크림슨 테두리 · MaterialTheme과 Compose 색 토큰을 크림슨으로 연결(기존 `HudPaletteTest` 계약 유지) ② **10상태 × 파라미터 보간 오브 (`ui/orb/UltronOrbState.kt` · `ui/orb/UltronOrb.kt` 신규)** — `IDLE · WAKE · LISTEN · EASY · NORMAL · HARD · TOOL · SPEAK · SUCCESS · ERROR` × 8파라미터(speed/pulse/coreRadiusRatio/ringCount/glowAlpha/colorHex/jitter/spinRpm) · `tau = 0.32s` 지수 보간(0.25s 클램프) · 원샷 비트 **WAKE 700ms(충격파 링) · SUCCESS 1,800ms(완료 플래시) · ERROR 2,600ms(글리치 펄스)** — 우선순위 ERROR>WAKE>SUCCESS · 만료 시 기본 상태(IDLE/LISTEN) 복귀 · **순수 Jetpack Compose Canvas**(WebGL/WebView 0 · 새 라이브러리 0) · `withFrameNanos`(이탈 시 자동 취소) · reduced-motion 정적 렌더 · 절전 ≈30fps · 홈 오브 영역(252dp) 통합(탭 지금 부르기 유지) ③ **폰 HUD 큰 자막 3단 (`ui/hud/CaptionLayoutPolicy.kt` · `ui/hud/UltronCaption.kt` 신규)** — `<=70자` **33sp** · `71..190자` **23sp** · `>190자` **18sp** · 대기/생각 중 **100° 빛줄기 shimmer(1.7~2.6s)** + 상태 문구 · `JarvisStatusBus.caption` 게시(GroqVoiceRelay · VoiceSession · OfflineVoiceSession · WakeWordService) ④ **오버레이 보안 (`ScreenCursorOverlay` · `ScreenCursorLogic` · `ScreenAgentController`)** — 확인 캡슐 루트·라벨·버튼·커서 레이어 **`filterTouchesWhenObscured = true`**(탭재킹 차단) · 글자 부분 **위아래 드래그 이동**(여백 24dp 클램프) · 확인 대기 타임아웃 **45초 → 30초**(무응답 시 기본 취소/No) ⑤ **텍스트 에코 2차 방어 (`wakeword/TextEchoFilter.kt` 신규)** — `isPastEcho`(4단어+ · 3단어 연속 런 · 70% 이상 겹침) · `isBargeInUtterance`(의미 3단어+ · 30% 미만 겹침) · `isStopWord`(한/영) · `tooShortToJudge`(2단어 이하) · GroqVoiceRelay Whisper 전사 직후 연결(기존 WakeEchoGuard·OwnSpeechGuard 유지) ⑥ **문장-완성 조기 종료 (`voice/EndpointPolicy.kt` 신규)** — `looksComplete`(종결부호 · 한국어 종결어 줘/해/어/야/요/까/니/나/다 · 접속사 제외) → `finishedPauseMs = max(500ms, base × 0.4)` · `requiredSilentFrames` · VoiceSession 로컬 VAD 연결(800ms 10프레임 → 완성 시 7프레임) · JVM 단위 테스트 **1128/1128 통과(104 스위트 · 신규 UltronV130Test 26건)** · 150문항 **v1.2.5와 150/150행 동일(diff 0줄 · 회귀 0건)** · 권한 diff 0줄(17줄 동일) · API 키 0건
 - APK: `jarvis-release-v1.3.0.apk` · 40,725,811 bytes · SHA-256 `a0043601200e9a9c51f2999d7498a08e60a839ac94df5f77d64d7f0704646892`
