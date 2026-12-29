@@ -5,7 +5,15 @@ JARVIS Android APK 공개 배포 전용 저장소입니다 (binary releases only
 `Releases` 탭의 APK 를 내려받아 설치하면 됩니다.
 앱의 `새 버전 확인` 기능도 이 저장소의 최신 Release 를 읽기 전용으로 조회합니다.
 
-## 최신 정식 버전 — v1.3.1 (`jarvis-release-v1.3.1.apk`)
+## 최신 정식 버전 — v1.3.2 (`jarvis-release-v1.3.2.apk`)
+
+- **`v1.3.2`(versionCode 72) — 🔴 GPU(OpenGL ES 2.0) 순수 점 입자 오브 · 🛠️ Barge-in 자기 끊김 수정(기본 OFF + 1회 이전) · 🧹 1자 잡음 STT 무시**: ① **GPU 파티클 오브 (`ui/orb/UltronOrbGl.kt` · `ui/orb/OrbGlesShaders.kt` 신규 · `ParticleOrbPolicy.kt` 확장 · `UltronOrb.kt` GL 전환)** — Android 내장 OpenGL ES 2.0 `GLSurfaceView` 를 `AndroidView` 로 임베드(WebView/WebGL/외부 라이브러리 0 · 새 의존성 0) · **18,000개**(16,000~20,000) 초미세 점 입자(`GL_POINTS`)만으로 그리는 구름 구(球) · **겉막·테두리 셸·와이어프레임 링·글자 0** · 70% 나선 플라즈마 리본(7가닥) + 20% 중앙 볼륨 코어 + 10% 바깥 부유 먼지 · 비대칭 국소 볼록(구면 로브 3개, 서로 다른 위상) + 다중 고조파 리플 + 반경 비례 나선 소용돌이 · 가산 발광(`GL_SRC_ALPHA, GL_ONE`) white-gold `#FFF0C8` → amber `#FFB347` → orange `#FF6A1A` → crimson `#FF2A1F` → ruby `#7A0909` · 중앙 백열 코어가 `OrbAudioBus.level` 로 맥동 · GL 스레드 실시간 음성 평활(어택 45ms/릴리스 180ms · 할당 0) · 10상태 GPU 프로필(0.32s 보간) · WAKE/SUCCESS 펄스 · ERROR 글리치 · 투명 표면으로 뒤 HUD `#050102` 비침(검은 박스 0) · reduced-motion 정적 · 절전 ≈30fps · 셰이더/EGL 실패 시 Compose Canvas(540점) 폴백 · 오브 탭 지금 부르기 유지 ② **Barge-in 자기 끊김 수정** — `DEFAULT_BARGE_IN = false` · `BargeInPolicy.DEFAULT_ENABLED = false` · `v132_barge_in_alarm_fix` 로 업그레이드 첫 실행 1회만 OFF 이전(사용자가 켠 ON 은 보존) · 관리 탭 `말 끊기 (Barge-in · 기본 OFF)` + AEC 미적용 안내 1줄 · `Groq HTTP_429` 폭주 원인 제거 ③ **1자 잡음 STT 무시** — `GroqVoicePolicy.isNoiseTranscript` (화이트리스트 `응`·`네`·`예`·`켜`·`꺼` 만 유지 · 2자 이상 정상 통과) · JVM 단위 테스트 **1153/1153 통과**(106 스위트 · 신규 `UltronV132Test` 8건) · 150문항 v1.3.1 과 **150/150행 동일(회귀 0건)** · 권한 diff 0줄(17줄 동일) · API 키 0건
+- APK: `jarvis-release-v1.3.2.apk` · 40,869,344 bytes · SHA-256 `5bb38cce6be1d8a3566b76e6cda7773eb83f64917bf9e26ec13b64f8e9e92695`
+- 릴리즈: https://github.com/ghw170918-beep/jarvis-releases/releases/tag/v1.3.2
+- 서명: 정식 Release 키 `f8675ed6…01b4c` · v2 true · `debuggable=false` · release id `502191158` · asset id `964293302`
+
+
+## 이전 정식 버전 — v1.3.1 (`jarvis-release-v1.3.1.apk`)
 
 - **`v1.3.1`(versionCode 71) — 🎙️ "울트론" 호출어 교체(`ultron_ko_v0.1.onnx`) · 🔥 3D 음성 연동 파티클 오브(540 피보나치 구면점 · 크림슨→앰버 · 순수 Compose Canvas) · 한 줄 캡션 필(`대기 중 · "울트론" 호출 또는 오브 탭`) · 3D 플라즈마 글래스 아이콘 · 울트론/ULTRON 문구 통일**: ① 호출어 `ultron_ko_v0.1.onnx`(295,924B · SHA-256 `826b867b…32b7` · 규격 10/10 일치 · 기본 임계값 0.58 · 기존 3중 방어 유지 · `일어나 울트론` 엄격 매칭) ② 순수 Compose Canvas 파티클 오브(오브 안 글자·링 제거 · Supertonic/VoiceSession/Groq/OfflineStt 실시간 음성 레벨 연결 · 어택 45ms/릴리스 180ms · 10상태 모션) ③ 대기 카드를 12sp 한 줄 캡션 필로 축소(실제 응답만 3단 자막) ④ 3D 플라즈마 글래스 아이콘 전 해상도 + 적응형 bg `#050102`·전경 안전영역 ⑤ 앱 이름 `울트론 (ULTRON)`·HUD `U.L.T.R.O.N.`·배지 `sir · 울트론`·페르소나/알림/로그 통일(패키지 `com.hawon.jarvis`·prefs 키·서명키 불변, 새 권한 0건) ⑥ JVM 1145/1145 통과 · 150문항 125/150(83.3%) v1.3.0과 완전 동일(회귀 0건)
 - APK: `jarvis-release-v1.3.1.apk` · 40,850,584 bytes · SHA-256 `84e36686440c64e8a6b0a7a167ea6d52da05e05145cd160f3f668a2b35efa12a`
